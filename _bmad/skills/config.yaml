@@ -1,0 +1,34 @@
+# BMAD Skills Module Configuration
+# Generated: 2026-02-27
+
+module_name: skills
+module_code: SKILLS
+version: 1.0.0
+author: JZ
+
+description: |
+  Create and manage reusable Skills for AI agents.
+  Provides standardized workflows for skill development, validation, and packaging.
+
+communication_language: 中文
+document_output_language: 中文
+
+# Module Components
+components:
+  agents:
+    - skill-dev
+    - skill-validator
+  workflows:
+    - create-skill
+    - validate-skill
+
+# Output Settings
+output_folder: "{project-root}/.agents/skills"
+
+# Dependencies
+dependencies: []
+
+# Integration
+integrates_with:
+  - bmm-dev
+  - bmm-qa

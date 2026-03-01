@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "next-swagger-doc": "^0.4.1"
+  },
+  "devDependencies": {
+    "puppeteer": "^24.37.5",
+    "puppeteer-core": "^24.37.5"
+  }
+}

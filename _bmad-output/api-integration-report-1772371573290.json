@@ -1,0 +1,23 @@
+{
+  "timestamp": "2026-03-01T13:26:13.288Z",
+  "summary": {
+    "total": 2,
+    "passed": 2,
+    "failed": 0,
+    "warnings": 0
+  },
+  "health": true,
+  "api": [
+    {
+      "name": "登录接口",
+      "status": "pass",
+      "message": "登录成功"
+    },
+    {
+      "name": "设备列表",
+      "status": "pass",
+      "message": "0 个设备"
+    }
+  ],
+  "frontend": []
+}

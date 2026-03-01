@@ -1,0 +1,6 @@
+command,description,agent,workflow
+/bmad-skills-create-skill,Create a new BMAD-compliant skill,skill-dev,create-skill
+/bmad-skills-validate-skill,Validate skill structure and quality,skill-validator,validate-skill
+/bmad-skills-package-skill,Package skill for distribution,skill-dev,package-skill
+/bmad-agent-skill-dev,Skill development expert agent,skill-dev,
+/bmad-agent-skill-validator,Skill validation expert agent,skill-validator,

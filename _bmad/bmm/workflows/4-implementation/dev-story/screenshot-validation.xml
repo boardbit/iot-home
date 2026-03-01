@@ -1,0 +1,59 @@
+<screenshot-validation>
+  <name>Frontend Screenshot Validation</name>
+  <description>Automatically capture and validate frontend UI screenshots during development</description>
+
+  <trigger>
+    <condition>Story involves frontend/UI development</condition>
+    <condition>Web server is running on localhost:5173 or localhost:5174</condition>
+  </trigger>
+
+  <steps>
+    <step n="1" name="detect-frontend-changes">
+      <action>Check if story involves frontend development (React/Vue/Angular components, CSS, HTML)</action>
+      <action>Check if files in web/src/ or frontend/ directory were modified</action>
+      <output if="no-frontend-changes">ℹ️ No frontend changes detected, skipping screenshot validation</output>
+    </step>
+
+    <step n="2" name="wait-for-dev-server">
+      <action>Check if dev server is running on http://localhost:5173 or http://localhost:5174</action>
+      <action>Wait up to 10 seconds for server to be ready</action>
+      <output if="server-not-ready">⚠️ Dev server not detected, skipping screenshot validation</output>
+    </step>
+
+    <step n="3" name="capture-screenshot">
+      <action>Execute screenshot skill: node {project-root}/.agents/skills/puppeteer-screenshot/scripts/puppeteer-screenshot.js</action>
+      <action>Capture at viewport: 1920x1080</action>
+      <action>Save to: {project-root}/docs/screenshot/</action>
+      <output>📸 Screenshot captured for visual validation</output>
+    </step>
+
+    <step n="4" name="record-in-story">
+      <action>Add screenshot reference to story file Dev Agent Record</action>
+      <action>Record timestamp and viewport size</action>
+      <template>
+        **Screenshot Validation:**
+        - File: `docs/screenshot/screenshot-{timestamp}.png`
+        - Viewport: 1920x1080
+        - Timestamp: {timestamp}
+        - Status: ✅ Captured
+      </template>
+    </step>
+
+    <step n="5" name="visual-verification">
+      <action>Analyze screenshot for obvious visual issues:</action>
+      <checklist>
+        <item>Page loads without errors</item>
+        <item>Layout is not broken</item>
+        <item>Key UI elements are visible</item>
+        <item>No console errors visible in screenshot context</item>
+      </checklist>
+      <output if="issues-found">⚠️ Potential visual issues detected, review screenshot</output>
+      <output if="no-issues">✅ Screenshot validation passed</output>
+    </step>
+  </steps>
+
+  <integration>
+    <point>After Step 7 (Run validations and tests) in dev-story workflow</point>
+    <point>Before marking task complete in Step 8</point>
+  </integration>
+</screenshot-validation>
